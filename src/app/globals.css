@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tear-bg: #faf3e7;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: #faf3e7;
+  color: #2a231d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #ddd0ba;
+  border-radius: 8px;
+}
+
+:focus-visible {
+  outline: 2px solid #c1440e;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/*
+  Signature element: the "torn ticket" edge.
+  A jagged strip at the top of a card, colour-matched to whatever
+  surface it sits on, so the card reads like a receipt torn off a rail.
+  Set `--tear-bg` on an ancestor to match a non-default surface.
+*/
+.ticket-edge {
+  position: relative;
+}
+.ticket-edge::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background-image: linear-gradient(135deg, var(--tear-bg) 50%, transparent 50%),
+    linear-gradient(-135deg, var(--tear-bg) 50%, transparent 50%);
+  background-size: 12px 18px;
+  background-position: top left;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+/* Small brass "bulldog clip" mark used above kanban columns */
+.clip-mark {
+  width: 18px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #d9a44a, #b4802a);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
+}
