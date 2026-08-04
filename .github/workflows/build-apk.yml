@@ -25,16 +25,24 @@ jobs:
           flutter-version: '3.22.0'
           channel: 'stable'
 
+      - name: Find pubspec.yaml location
+        id: findpath
+        run: |
+          FOUND=$(find . -name "pubspec.yaml" | head -n 1)
+          echo "Found: $FOUND"
+          DIR=$(dirname "$FOUND")
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+
       - name: Install dependencies
-        working-directory: customer-app-flutter
+        working-directory: ${{ steps.findpath.outputs.dir }}
         run: flutter pub get
 
       - name: Build APK
-        working-directory: customer-app-flutter
+        working-directory: ${{ steps.findpath.outputs.dir }}
         run: flutter build apk --release
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: app-release-apk
-          path: customer-app-flutter/build/app/outputs/flutter-apk/app-release.apk
+          path: "**/app-release.apk"
